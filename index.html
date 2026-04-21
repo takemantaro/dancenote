@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>DANCE NOTE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@400;700;900&display=swap');
+
+:root {
+  --bg: #0f0f0f;
+  --surface: #1a1a1a;
+  --surface2: #242424;
+  --accent: #f5c518;
+  --accent2: #ff4d6d;
+  --accent3: #00c2a8;
+  --text: #f0f0f0;
+  --muted: #888;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans JP', sans-serif;
+  min-height: 100dvh;
+  padding-bottom: 40px;
+}
+
+/* ---- HEADER ---- */
+.header {
+  background: var(--bg);
+  padding: 20px 20px 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 10px;
+  margin-bottom: 4px;
+}
+
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.logo span { color: var(--text); }
+
+.date-display {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.date-display strong {
+  display: block;
+  font-size: 15px;
+  color: var(--text);
+}
+
+/* ---- SECTION ---- */
+.section {
+  margin: 16px 16px 0;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  animation: fadeUp 0.4s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.section:nth-child(2) { animation-delay: 0.05s; }
+.section:nth-child(3) { animation-delay: 0.10s; }
+.section:nth-child(4) { animation-delay: 0.15s; }
+.section:nth-child(5) { animation-delay: 0.20s; }
+.section:nth-child(6) { animation-delay: 0.25s; }
+.section:nth-child(7) { animation-delay: 0.30s; }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-left: 4px solid var(--accent);
+}
+
+.section-header.red   { border-color: var(--accent2); }
+.section-header.teal  { border-color: var(--accent3); }
+.section-header.white { border-color: #fff; }
+
+.section-icon { font-size: 18px; line-height: 1; }
+
+.section-title {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.section-body { padding: 4px 16px 16px; }
+
+/* ---- MOOD STARS ---- */
+.stars {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.star-btn {
+  font-size: 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  opacity: 0.25;
+  transition: opacity 0.15s, transform 0.15s;
+  line-height: 1;
+}
+
+.star-btn.active { opacity: 1; transform: scale(1.15); }
+
+/* ---- CHIP GROUPS ---- */
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.chip {
+  background: var(--surface2);
+  border: 1.5px solid #333;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  user-select: none;
+}
+
+.chip.selected-yellow {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #000;
+  font-weight: 700;
+}
+
+.chip.selected-red {
+  background: var(--accent2);
+  border-color: var(--accent2);
+  color: #fff;
+  font-weight: 700;
+}
+
+.chip.selected-teal {
+  background: var(--accent3);
+  border-color: var(--accent3);
+  color: #000;
+  font-weight: 700;
+}
+
+/* ---- BODY PART GRID ---- */
+.body-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.body-part {
+  background: var(--surface2);
+  border: 1.5px solid #333;
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.body-part.selected {
+  border-color: var(--accent3);
+  background: #0d2e2b;
+}
+
+.body-part-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.body-part.selected .body-part-name { color: var(--accent3); }
+
+.body-part-note {
+  font-size: 11px;
+  color: #555;
+  line-height: 1.4;
+}
+
+.body-part.selected .body-part-note { color: #aaa; }
+
+/* ---- TEXT INPUT ---- */
+.text-input {
+  width: 100%;
+  background: var(--surface2);
+  border: 1.5px solid #333;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--text);
+  resize: none;
+  outline: none;
+  transition: border-color 0.15s;
+  line-height: 1.6;
+}
+
+.text-input:focus { border-color: var(--accent); }
+.text-input::placeholder { color: #444; }
+
+/* ---- NEXT ACTION ---- */
+.next-box {
+  background: #1c1600;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.next-star { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+
+.next-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid #4a3c00;
+  border-radius: 0;
+  padding: 4px 0;
+  color: var(--accent);
+  font-size: 14px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 700;
+}
+
+.next-input:focus { border-color: var(--accent); outline: none; }
+.next-input::placeholder { color: #5a4e00; font-weight: 400; }
+
+/* ---- COPY BUTTON ---- */
+.copy-section {
+  margin: 20px 16px 0;
+  animation: fadeUp 0.4s 0.35s ease both;
+}
+
+.copy-btn {
+  width: 100%;
+  background: var(--accent);
+  color: #000;
+  border: none;
+  border-radius: var(--radius);
+  padding: 16px;
+  font-size: 15px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.copy-btn:active { transform: scale(0.97); opacity: 0.85; }
+
+.copy-result {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #ccc;
+  white-space: pre-wrap;
+  display: none;
+  border: 1px solid #333;
+}
+
+.copy-result.visible { display: block; }
+
+.copy-hint {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* date input */
+.date-row {
+  display: flex;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.date-input {
+  background: var(--surface2);
+  border: 1.5px solid #333;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.date-input:focus { border-color: var(--accent); }
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+.no-input {
+  background: var(--surface2);
+  border: 1.5px solid #333;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--text);
+  width: 60px;
+  outline: none;
+  transition: border-color 0.15s;
+  text-align: center;
+}
+
+.no-input:focus { border-color: var(--accent); }
+
+.label-sm {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  margin-top: 8px;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="logo">DANCE <span>NOTE</span></div>
+    <div class="date-display">
+      <strong id="today-display"></strong>
+      記録する
+    </div>
+  </div>
+</div>
+
+<!-- 日付 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">📅</span>
+    <span class="section-title">DATE / NO.</span>
+  </div>
+  <div class="section-body">
+    <div class="date-row">
+      <input type="date" id="lesson-date" class="date-input">
+      <input type="number" id="lesson-no" class="no-input" placeholder="No." min="1">
+    </div>
+  </div>
+</div>
+
+<!-- きもち -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">✨</span>
+    <span class="section-title">今日のできた度</span>
+  </div>
+  <div class="section-body">
+    <div class="stars" id="mood-stars">
+      <button class="star-btn" data-val="1" onclick="setMood(1)">⭐</button>
+      <button class="star-btn" data-val="2" onclick="setMood(2)">⭐</button>
+      <button class="star-btn" data-val="3" onclick="setMood(3)">⭐</button>
+      <button class="star-btn" data-val="4" onclick="setMood(4)">⭐</button>
+      <button class="star-btn" data-val="5" onclick="setMood(5)">⭐</button>
+    </div>
+  </div>
+</div>
+
+<!-- できたこと -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">✅</span>
+    <span class="section-title">できたこと（タップして選ぶ）</span>
+  </div>
+  <div class="section-body">
+    <div class="chip-group" id="did-chips">
+      <div class="chip" onclick="toggleChip(this,'yellow')">リズムにのれた</div>
+      <div class="chip" onclick="toggleChip(this,'yellow')">キレがあった</div>
+      <div class="chip" onclick="toggleChip(this,'yellow')">表情よかった</div>
+      <div class="chip" onclick="toggleChip(this,'yellow')">振り覚えた</div>
+      <div class="chip" onclick="toggleChip(this,'yellow')">アイソレできた</div>
+      <div class="chip" onclick="toggleChip(this,'yellow')">姿勢気をつけた</div>
+      <div class="chip" onclick="toggleChip(this,'yellow')">足の使い方できた</div>
+      <div class="chip" onclick="toggleChip(this,'yellow')">体重移動できた</div>
+      <div class="chip" onclick="toggleChip(this,'yellow')">笑顔できた</div>
+      <div class="chip" onclick="toggleChip(this,'yellow')">チームと合った</div>
+    </div>
+    <div class="label-sm">プラスひとこと（なければ空白でOK）</div>
+    <textarea class="text-input" id="did-memo" rows="2" placeholder="例：ターンがうまくいった"></textarea>
+  </div>
+</div>
+
+<!-- もっとうまくしたいこと -->
+<div class="section">
+  <div class="section-header red">
+    <span class="section-icon">💪</span>
+    <span class="section-title">もっとうまくしたいこと</span>
+  </div>
+  <div class="section-body">
+    <div class="chip-group" id="challenge-chips">
+      <div class="chip" onclick="toggleChip(this,'red')">リズムがズレる</div>
+      <div class="chip" onclick="toggleChip(this,'red')">キレが足りない</div>
+      <div class="chip" onclick="toggleChip(this,'red')">表情がかたい</div>
+      <div class="chip" onclick="toggleChip(this,'red')">振りが覚えれてない</div>
+      <div class="chip" onclick="toggleChip(this,'red')">アイソレが難しい</div>
+      <div class="chip" onclick="toggleChip(this,'red')">腕の高さがバラバラ</div>
+      <div class="chip" onclick="toggleChip(this,'red')">姿勢が悪い</div>
+      <div class="chip" onclick="toggleChip(this,'red')">目線が下がる</div>
+      <div class="chip" onclick="toggleChip(this,'red')">スピードについていけない</div>
+      <div class="chip" onclick="toggleChip(this,'red')">場所間違えた</div>
+    </div>
+    <div class="label-sm">プラスひとこと（なければ空白でOK）</div>
+    <textarea class="text-input" id="challenge-memo" rows="2" placeholder="例：ジャンプの着地がふらつく"></textarea>
+  </div>
+</div>
+
+<!-- 先生に言われたこと -->
+<div class="section">
+  <div class="section-header teal">
+    <span class="section-icon">👩‍🏫</span>
+    <span class="section-title">先生に言われたこと</span>
+  </div>
+  <div class="section-body">
+    <div class="chip-group" id="teacher-chips">
+      <div class="chip" onclick="toggleChip(this,'teal')">リズムのとり方</div>
+      <div class="chip" onclick="toggleChip(this,'teal')">アイソレーション</div>
+      <div class="chip" onclick="toggleChip(this,'teal')">表情・目線</div>
+      <div class="chip" onclick="toggleChip(this,'teal')">腕の使い方</div>
+      <div class="chip" onclick="toggleChip(this,'teal')">足の使い方</div>
+      <div class="chip" onclick="toggleChip(this,'teal')">体重移動</div>
+      <div class="chip" onclick="toggleChip(this,'teal')">キレ・スピード</div>
+      <div class="chip" onclick="toggleChip(this,'teal')">全体の流れ</div>
+      <div class="chip" onclick="toggleChip(this,'teal')">笑顔・エネルギー</div>
+      <div class="chip" onclick="toggleChip(this,'teal')">姿勢</div>
+    </div>
+    <div class="label-sm">くわしく（なければ空白でOK）</div>
+    <textarea class="text-input" id="teacher-memo" rows="2" placeholder="例：もっとひざを曲げて低く"></textarea>
+  </div>
+</div>
+
+<!-- からだのどこ -->
+<div class="section">
+  <div class="section-header white">
+    <span class="section-icon">🫁</span>
+    <span class="section-title">からだのどこを気をつけるか</span>
+  </div>
+  <div class="section-body">
+    <div class="body-grid" id="body-parts">
+      <div class="body-part" onclick="toggleBody(this)" data-part="あたま・目線">
+        <div class="body-part-name">あたま・目線</div>
+        <div class="body-part-note">顔の向き、視線</div>
+      </div>
+      <div class="body-part" onclick="toggleBody(this)" data-part="かた・胸">
+        <div class="body-part-name">かた・胸</div>
+        <div class="body-part-note">肩の高さ、胸の張り</div>
+      </div>
+      <div class="body-part" onclick="toggleBody(this)" data-part="うで・手">
+        <div class="body-part-name">うで・手</div>
+        <div class="body-part-note">腕の伸び、指先</div>
+      </div>
+      <div class="body-part" onclick="toggleBody(this)" data-part="腰・おなか">
+        <div class="body-part-name">腰・おなか</div>
+        <div class="body-part-note">体幹、骨盤の動き</div>
+      </div>
+      <div class="body-part" onclick="toggleBody(this)" data-part="ひざ・足">
+        <div class="body-part-name">ひざ・足</div>
+        <div class="body-part-note">ひざの曲げ、足先</div>
+      </div>
+      <div class="body-part" onclick="toggleBody(this)" data-part="全体のながれ">
+        <div class="body-part-name">全体のながれ</div>
+        <div class="body-part-note">動きのつながり</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- つぎどうするか -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">⭐</span>
+    <span class="section-title">つぎのれんしゅうでやること</span>
+  </div>
+  <div class="section-body">
+    <div class="next-box">
+      <span class="next-star">🎯</span>
+      <textarea class="text-input next-input" id="next-action" rows="2"
+        placeholder="つぎのレッスンでがんばること…" style="flex:1"></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- コピーボタン -->
+<div class="copy-section">
+  <button class="copy-btn" onclick="generateText()">
+    📋 ノートのぶんしょうをつくる
+  </button>
+  <div class="copy-result" id="copy-result"></div>
+  <div class="copy-hint" id="copy-hint"></div>
+</div>
+
+<script>
+// Today's date
+const today = new Date();
+document.getElementById('today-display').textContent =
+  today.toLocaleDateString('ja-JP', { month:'long', day:'numeric', weekday:'short' });
+
+const dateInput = document.getElementById('lesson-date');
+dateInput.value = today.toISOString().slice(0,10);
+
+// Mood
+let mood = 0;
+function setMood(val) {
+  mood = val;
+  document.querySelectorAll('.star-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', i < val);
+  });
+}
+
+// Chip toggle
+function toggleChip(el, color) {
+  const cls = 'selected-' + color;
+  el.classList.toggle(cls);
+}
+
+// Body part toggle
+function toggleBody(el) {
+  el.classList.toggle('selected');
+}
+
+// Get selected chips text
+function getChips(groupId) {
+  return [...document.querySelectorAll(`#${groupId} .chip`)]
+    .filter(c => c.className.includes('selected'))
+    .map(c => c.textContent.trim());
+}
+
+// Get selected body parts
+function getBodyParts() {
+  return [...document.querySelectorAll('#body-parts .body-part.selected')]
+    .map(el => el.dataset.part);
+}
+
+// Generate text
+function generateText() {
+  const dateVal = document.getElementById('lesson-date').value;
+  const noVal = document.getElementById('lesson-no').value;
+  const moodStars = '⭐'.repeat(mood) || '（未記入）';
+
+  const didChips = getChips('did-chips');
+  const didMemo = document.getElementById('did-memo').value.trim();
+  const challengeChips = getChips('challenge-chips');
+  const challengeMemo = document.getElementById('challenge-memo').value.trim();
+  const teacherChips = getChips('teacher-chips');
+  const teacherMemo = document.getElementById('teacher-memo').value.trim();
+  const bodyParts = getBodyParts();
+  const nextAction = document.getElementById('next-action').value.trim();
+
+  const dateStr = dateVal
+    ? new Date(dateVal).toLocaleDateString('ja-JP', { year:'numeric', month:'long', day:'numeric', weekday:'short' })
+    : '（日付未入力）';
+
+  let lines = [];
+  lines.push(`【${dateStr}${noVal ? '　No.' + noVal : ''}】`);
+  lines.push(`きもち：${moodStars}`);
+  lines.push('');
+
+  // できたこと
+  let didText = didChips.length > 0 ? didChips.join('、') : '';
+  if (didMemo) didText += (didText ? '。' : '') + didMemo;
+  lines.push('■ できたこと');
+  lines.push(didText || '（未記入）');
+  lines.push('');
+
+  // もっとうまくしたいこと
+  let challengeText = challengeChips.length > 0 ? challengeChips.join('、') : '';
+  if (challengeMemo) challengeText += (challengeText ? '。' : '') + challengeMemo;
+  lines.push('■ もっとうまくしたいこと');
+  lines.push(challengeText || '（未記入）');
+  lines.push('');
+
+  // 先生に言われたこと
+  let teacherText = teacherChips.length > 0 ? teacherChips.join('、') : '';
+  if (teacherMemo) teacherText += (teacherText ? 'について。' : '') + teacherMemo;
+  lines.push('■ 先生に言われたこと');
+  lines.push(teacherText || '（未記入）');
+  lines.push('');
+
+  // からだ
+  lines.push('■ からだで気をつけること');
+  lines.push(bodyParts.length > 0 ? bodyParts.join('、') : '（未選択）');
+  lines.push('');
+
+  // つぎ
+  lines.push('■ つぎのれんしゅうでやること');
+  lines.push(nextAction || '（未記入）');
+
+  const result = lines.join('\n');
+
+  const box = document.getElementById('copy-result');
+  box.textContent = result;
+  box.classList.add('visible');
+
+  // Copy to clipboard
+  navigator.clipboard.writeText(result).then(() => {
+    document.getElementById('copy-hint').textContent = '✅ クリップボードにコピーしました！';
+  }).catch(() => {
+    document.getElementById('copy-hint').textContent = '↑ テキストを長押しでコピーできます';
+  });
+
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+</body>
+</html>
